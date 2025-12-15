@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Video Gallery</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: url('https://images.unsplash.com/photo-1490750967868-bcdf92dd218a?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed; 
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: sans-serif;
+  }
+  iframe {
+    width: 560px;
+    height: 315px;
+    border: 5px solid white;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    z-index: 10;
+    background: black;
+  }
+  .petal {
+    position: absolute;
+    top: -10vh;
+    font-size: 20px;
+    color: #ffc0cb;
+    animation: fall linear infinite;
+    z-index: 5;
+    user-select: none;
+    pointer-events: none;
+  }
+  .nav {
+    margin-top: 20px;
+    z-index: 20;
+    display: flex;
+    gap: 20px;
+  }
+  button {
+    padding: 10px 20px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+  <iframe id="vidFrame" src="" allowfullscreen></iframe>
+
+  <div class="nav">
+    <button id="backBtn" onclick="changeVideo(-1)">Back</button>
+    <button id="nextBtn" onclick="changeVideo(1)">Next</button>
+  </div>
+
+  <script>
+    // List of your video links
+    const videos = [
+      "https://drive.google.com/file/d/1Dc5PwduYzLATLz7GgBgMNBUu2tT4O809/preview",
+      "https://drive.google.com/file/d/1oV6LyJ7i3tr5PWcF4cw2ZvpXJ_Piy-md/preview",
+      "https://drive.google.com/file/d/1VSNX-P3RDbRw8SQmpscoX1Jy-Mt3YUh_/preview"
+    ];
+
+    let currentIndex = 0;
+    const frame = document.getElementById('vidFrame');
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateView() {
+      frame.src = videos[currentIndex];
+      
+      // Hide/Show buttons based on index
+      backBtn.style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
+      nextBtn.style.visibility = currentIndex === videos.length - 1 ? 'hidden' : 'visible';
+    }
+
+    function changeVideo(direction) {
+      currentIndex += direction;
+      updateView();
+    }
+
+    // Initialize first video
+    updateView();
+
+    // Falling petals animation
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.innerText = '🌸'; 
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+      petal.style.opacity = Math.random();
+      petal.style.fontSize = Math.random() * 20 + 10 + 'px';
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 5000);
+    }
+    setInterval(createPetal, 200);
+  </script>
+</body>
+</html>
